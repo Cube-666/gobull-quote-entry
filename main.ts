@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
-const post = JSON.parse(readFileSync("POST.json", "utf8")) as { url?: string };
-if (!post.url || !/^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+$/.test(post.url)) {
+const post = JSON.parse(readFileSync("POST.json", "utf8")) as { url?: unknown };
+if (typeof post.url !== "string" || !/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(post.url)) {
   throw new Error("POST.json must name the public X quote-post URL");
 }
 mkdirSync("/output", { recursive: true });
